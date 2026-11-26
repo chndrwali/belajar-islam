@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Amiri, Fraunces } from "next/font/google";
 import Link from "next/link";
+import MobileNav from "@/components/islam/mobile-nav";
 import "./globals.css";
 
 const amiri = Amiri({
@@ -36,13 +38,13 @@ const NAV = [
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="id" className={`${amiri.variable} ${fraunces.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col bg-paper font-sans text-ink">
+      <body className="flex min-h-full flex-col bg-paper pb-20 font-sans text-ink md:pb-0">
         <header className="border-b border-stone-200 bg-paper">
           <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
             <Link href="/" className="font-display text-xl font-semibold tracking-tight">
               Belajar <span className="text-hijau">Islam</span>
             </Link>
-            <nav className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-medium text-stone-600">
+            <nav className="hidden flex-wrap items-center gap-x-4 gap-y-1 text-sm font-medium text-stone-600 md:flex">
               {NAV.map((item) => (
                 <Link key={item.href} href={item.href} className="transition-colors hover:text-hijau">
                   {item.label}
@@ -86,6 +88,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </div>
           </div>
         </footer>
+
+        <Suspense fallback={null}>
+          <MobileNav />
+        </Suspense>
       </body>
     </html>
   );

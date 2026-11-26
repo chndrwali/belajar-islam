@@ -79,6 +79,14 @@ uppercase dengan tracking ekstrem.
   penting, sisanya mengalah.
 - **Tema terang saja**: seperti buku kertas. Tidak ada toggle dark mode —
   keputusan sadar dari identitas produk, bukan penundaan.
+- **Navigasi mobile (27 Nov 2026)**: header hanya brand; navigasi pindah ke
+  bottom bar — 4 utama (Materi, Sholat, Kuis, Doa) + "Lainnya" yang membuka
+  sheet "Semua halaman" (Beranda, Tryout, Ratib, Kisah, Asmaul Husna, Jurnal,
+  Checklist). Alasan: situs dipakai seperti aplikasi belajar, jempol
+  menjangkau bawah; 9 menu kebanyakan untuk satu bar (maks 5 slot). Status
+  aktif: hijau + titik emas. Konten diberi jarak bawah 80px di mobile +
+  safe-area supaya tidak ketutup bar. Desktop tetap nav bar atas seperti
+  semula.
 - **Mobile dulu**: satu kolom, target sentuh 44px, tidak ada overflow
   horizontal, teks tidak keluar dari wadah.
 - **Motion**: hanya hover state. Tidak ada animasi loop, tidak ada fade-up di
