@@ -52,10 +52,10 @@ export function ChecklistClient() {
   // centang dan label tanggal yang menunggu mount (pembacaan tanggal).
   return (
     <div>
-      <div className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm">
+      <div className="border-y border-stone-200 py-6">
         <p className="text-sm text-stone-600">
           Hari ini:{" "}
-          <span className="font-semibold text-stone-900">
+          <span className="font-semibold text-ink">
             {todayLabel || "Memuat tanggal…"}
           </span>
         </p>
@@ -75,8 +75,8 @@ export function ChecklistClient() {
       <div className="mt-8 space-y-8">
         {categories.map((category) => (
           <section key={category}>
-            <h2 className="text-lg font-extrabold">{category}</h2>
-            <div className="mt-3 space-y-3">
+            <h2 className="font-display text-lg font-semibold">{category}</h2>
+            <div className="mt-3 divide-y divide-stone-200 border-y border-stone-200">
               {CHECKLIST_ITEMS.filter((item) => item.category === category).map((item) => {
                 const done = checked.includes(item.id);
                 return (
@@ -85,21 +85,19 @@ export function ChecklistClient() {
                     type="button"
                     onClick={() => toggle(item.id)}
                     aria-pressed={done}
-                    className={`flex w-full items-center gap-3 rounded-3xl border p-4 text-left shadow-sm transition ${
-                      done
-                        ? "border-emerald-300 bg-emerald-50"
-                        : "border-stone-200 bg-white hover:border-coklat"
+                    className={`flex w-full items-center gap-3 px-3 py-4 text-left transition ${
+                      done ? "bg-hijau-soft" : "hover:bg-white"
                     }`}
                   >
                     <span
                       className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 ${
-                        done ? "border-emerald-500 bg-emerald-500 text-white" : "border-stone-300 bg-white"
+                        done ? "border-hijau bg-hijau text-white" : "border-stone-300 bg-white"
                       }`}
                     >
                       {done ? <CheckCircle2 className="h-5 w-5" /> : null}
                     </span>
                     <span>
-                      <span className={`block font-semibold ${done ? "text-emerald-900 line-through" : ""}`}>
+                      <span className={`block font-semibold ${done ? "text-hijau line-through" : ""}`}>
                         {item.title}
                       </span>
                       <span className="block text-sm text-stone-600">{item.detail}</span>
@@ -112,8 +110,8 @@ export function ChecklistClient() {
         ))}
       </div>
 
-      <div className="mt-10 rounded-3xl border border-stone-200 bg-white p-6 shadow-sm">
-        <h2 className="font-bold">Hapus semua progres</h2>
+      <div className="mt-10 border-t border-stone-200 pt-6">
+        <h2 className="font-display font-semibold">Hapus semua progres</h2>
         <p className="mt-1 text-sm leading-relaxed text-stone-600">
           Menghapus seluruh progres belajar di browser ini: materi yang ditandai, skor kuis,
           riwayat tryout, jurnal, dan checklist. Tindakan ini tidak bisa dibatalkan.

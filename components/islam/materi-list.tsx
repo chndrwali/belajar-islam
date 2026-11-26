@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { BookOpen, CheckCircle2, Clock } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import type { SectionKey } from "@/lib/islam/types";
 import { MATERIALS, SECTION_INFO } from "@/lib/islam/materials";
 import { useProgress } from "@/lib/islam/progress";
@@ -12,40 +12,45 @@ export function MateriList() {
   const { progress } = useProgress();
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-12">
       {SECTION_ORDER.map((key) => {
         const items = MATERIALS.filter((m) => m.section === key);
         if (items.length === 0) return null;
         return (
           <section key={key}>
-            <h2 className="text-xl font-extrabold">{SECTION_INFO[key].name}</h2>
+            <h2 className="font-display text-xl font-semibold">{SECTION_INFO[key].name}</h2>
             <p className="mt-1 text-sm leading-relaxed text-stone-600">
               {SECTION_INFO[key].description}
             </p>
-            <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-4 divide-y divide-stone-200 border-y border-stone-200">
               {items.map((m) => {
                 const read = progress.readMaterials.includes(m.slug);
+                const no = MATERIALS.findIndex((x) => x.slug === m.slug) + 1;
                 return (
                   <Link
                     key={m.slug}
                     href={`/materi/${m.slug}`}
-                    className="group rounded-3xl border border-stone-200 bg-white p-5 shadow-sm transition hover:border-coklat hover:shadow-md"
+                    className="group flex gap-4 py-5 sm:gap-6"
                   >
-                    <div className="flex items-start justify-between gap-2">
-                      <BookOpen className="h-5 w-5 shrink-0 text-coklat" />
-                      {read ? (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700">
-                          <CheckCircle2 className="h-3.5 w-3.5" /> Sudah dibaca
-                        </span>
-                      ) : null}
-                    </div>
-                    <h3 className="mt-3 font-bold leading-snug group-hover:text-coklat">
-                      {m.title}
-                    </h3>
-                    <p className="mt-1 text-sm leading-relaxed text-stone-600">{m.short}</p>
-                    <p className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-stone-500">
-                      <Clock className="h-3.5 w-3.5" /> {m.estimatedMinutes} menit
-                    </p>
+                    <span className="w-10 shrink-0 font-display text-2xl font-semibold text-emas">
+                      {String(no).padStart(2, "0")}
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-display text-lg font-semibold leading-snug group-hover:text-hijau">
+                        {m.title}
+                      </span>
+                      <span className="mt-1 block text-sm leading-relaxed text-stone-600">
+                        {m.short}
+                      </span>
+                      <span className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-stone-500">
+                        <span>{m.estimatedMinutes} menit</span>
+                        {read ? (
+                          <span className="inline-flex items-center gap-1 font-semibold text-hijau">
+                            <CheckCircle2 className="h-3.5 w-3.5" /> Sudah dibaca
+                          </span>
+                        ) : null}
+                      </span>
+                    </span>
                   </Link>
                 );
               })}

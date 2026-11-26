@@ -21,14 +21,12 @@ function JournalCard({
   onDelete?: () => void;
 }) {
   return (
-    <article className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm">
+    <article className="border-t border-stone-200 py-6 first:border-t-0 first:pt-0">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="font-bold">{entry.ayah}</h3>
+        <h3 className="font-display font-semibold">{entry.ayah}</h3>
         <span className="flex items-center gap-2 text-xs text-stone-500">
           {isExample ? (
-            <span className="rounded-full bg-amber-100 px-2.5 py-1 font-semibold text-amber-800">
-              Contoh
-            </span>
+            <span className="font-bold uppercase tracking-widest text-emas">Contoh</span>
           ) : null}
           {formatDate(entry.date)}
         </span>
@@ -51,7 +49,7 @@ function JournalCard({
         <button
           type="button"
           onClick={onDelete}
-          className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-100"
+          className="mt-4 inline-flex items-center gap-1.5 rounded-md border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-100"
         >
           <Trash2 className="h-3.5 w-3.5" /> Hapus entri ini
         </button>
@@ -88,16 +86,16 @@ export function JurnalClient() {
   }
 
   const inputCls =
-    "w-full rounded-2xl border border-stone-300 bg-white px-4 py-2.5 text-sm shadow-sm outline-none placeholder:text-stone-400 focus:border-coklat focus:ring-2 focus:ring-coklat/20";
+    "w-full rounded-md border border-stone-300 bg-white px-4 py-2.5 text-sm outline-none placeholder:text-stone-400 focus:border-hijau focus:ring-2 focus:ring-hijau/20";
 
   return (
     <div>
       <form
         onSubmit={submit}
-        className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8"
+        className="rounded-lg border border-stone-200 bg-white p-6 sm:p-8"
       >
-        <h2 className="flex items-center gap-2 text-lg font-bold">
-          <BookOpenText className="h-5 w-5 text-coklat" /> Tulis refleksi baru
+        <h2 className="flex items-center gap-2 font-display text-lg font-semibold">
+          <BookOpenText className="h-5 w-5 text-hijau" /> Tulis refleksi baru
         </h2>
         <div className="mt-5 space-y-4">
           <div>
@@ -158,12 +156,12 @@ export function JurnalClient() {
         </div>
         <button
           type="submit"
-          className="mt-5 rounded-full bg-coklat px-6 py-3 text-sm font-semibold text-white hover:bg-coklat-dark"
+          className="mt-5 rounded-md bg-hijau px-6 py-3 text-sm font-semibold text-white hover:bg-hijau-dark"
         >
           Simpan ke jurnal
         </button>
         {saved ? (
-          <p className="mt-3 text-sm font-medium text-emerald-700">
+          <p className="mt-3 text-sm font-medium text-hijau">
             Entri tersimpan di browser kamu.
           </p>
         ) : null}
@@ -174,7 +172,7 @@ export function JurnalClient() {
       </form>
 
       <div className="mt-10">
-        <h2 className="text-lg font-bold">Entri jurnalmu</h2>
+        <h2 className="font-display text-lg font-semibold">Entri jurnalmu</h2>
         {progress.journal.length === 0 ? (
           <div className="mt-4">
             <p className="mb-4 text-sm leading-relaxed text-stone-600">
@@ -184,7 +182,7 @@ export function JurnalClient() {
             <JournalCard entry={EXAMPLE_JOURNAL_ENTRY} isExample />
           </div>
         ) : (
-          <div className="mt-4 space-y-4">
+          <div className="mt-4 border-b border-stone-200">
             {progress.journal.map((entry) => (
               <JournalCard
                 key={entry.id}

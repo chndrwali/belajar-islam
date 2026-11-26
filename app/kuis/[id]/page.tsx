@@ -35,11 +35,11 @@ export default async function KuisDetailPage({
     <div className="mx-auto max-w-5xl px-4 py-10">
       <Link
         href="/kuis"
-        className="inline-flex items-center gap-1.5 text-sm font-semibold text-coklat hover:underline"
+        className="inline-flex items-center gap-1.5 text-sm font-semibold text-hijau hover:underline"
       >
         <ArrowLeft className="h-4 w-4" /> Semua kuis
       </Link>
-      <h1 className="mt-4 text-3xl font-extrabold tracking-tight">{meta.title}</h1>
+      <h1 className="mt-4 font-display text-3xl font-semibold tracking-tight">{meta.title}</h1>
       <p className="mt-2 leading-relaxed text-stone-600">{meta.description}</p>
       <p className="mt-2 text-sm font-medium text-stone-500">
         {questions.length} soal · 4 pilihan jawaban · penjelasan setelah tiap jawaban

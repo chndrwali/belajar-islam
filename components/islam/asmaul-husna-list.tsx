@@ -25,24 +25,24 @@ export function AsmaulHusnaList() {
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Cari nama atau arti, misal Pengasih…"
           aria-label="Cari Asmaul Husna"
-          className="w-full rounded-full border border-stone-300 bg-white py-3 pl-11 pr-4 text-sm shadow-sm outline-none placeholder:text-stone-400 focus:border-coklat focus:ring-2 focus:ring-coklat/20"
+          className="w-full rounded-md border border-stone-300 bg-white py-3 pl-11 pr-4 text-sm outline-none placeholder:text-stone-400 focus:border-hijau focus:ring-2 focus:ring-hijau/20"
         />
       </div>
       <p className="mt-4 text-center text-sm text-stone-500">
         Menampilkan {filtered.length} dari {ASMAUL_HUSNA.length} nama.
       </p>
 
-      <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-6 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
         {filtered.map((item) => (
           <article
             key={item.no}
-            className="rounded-3xl border border-stone-200 bg-white p-5 text-center shadow-sm"
+            className="border-b border-stone-200 py-5 text-center"
           >
             <p className="text-xs font-bold tracking-wide text-stone-400">No. {item.no}</p>
             <p dir="rtl" className="font-arabic mt-2 text-3xl leading-relaxed">
               {item.arabic}
             </p>
-            <p className="mt-2 font-bold text-coklat">{item.latin}</p>
+            <p className="mt-2 font-display font-semibold text-hijau">{item.latin}</p>
             <p className="mt-1 text-sm text-stone-600">{item.meaning}</p>
           </article>
         ))}

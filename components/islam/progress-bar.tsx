@@ -13,22 +13,19 @@ export function ProgressBar({
       {label ? (
         <div className="mb-2 flex items-center justify-between text-sm">
           <span className="font-medium text-stone-700">{label}</span>
-          <span className="font-semibold text-coklat">
+          <span className="font-semibold text-hijau">
             {value}/{total} ({pct}%)
           </span>
         </div>
       ) : null}
       <div
-        className="h-3 w-full overflow-hidden rounded-full bg-stone-200"
+        className="h-1.5 w-full overflow-hidden bg-stone-200"
         role="progressbar"
         aria-valuenow={pct}
         aria-valuemin={0}
         aria-valuemax={100}
       >
-        <div
-          className="h-full rounded-full bg-gradient-to-r from-[#8b5e3c] to-amber-600 transition-all"
-          style={{ width: `${pct}%` }}
-        />
+        <div className="h-full bg-hijau transition-all" style={{ width: `${pct}%` }} />
       </div>
     </div>
   );

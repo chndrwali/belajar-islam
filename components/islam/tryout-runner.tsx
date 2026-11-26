@@ -96,13 +96,13 @@ export function TryoutRunner({ questions }: { questions: Question[] }) {
     const history = progress.tryoutHistory;
     return (
       <div className="mx-auto max-w-2xl">
-        <div className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
-          <h1 className="text-2xl font-extrabold">Tryout — 30 Soal Campuran</h1>
+        <div className="rounded-lg border border-stone-200 bg-white p-6 sm:p-8">
+          <h1 className="font-display text-2xl font-semibold">Tryout — 30 Soal Campuran</h1>
           <p className="mt-3 leading-relaxed text-stone-600">
             {TRYOUT_TOTAL} soal dari kelima bagian (akidah, ibadah, Al-Quran, sirah, akhlak),
             waktu {TRYOUT_MINUTES} menit. Jawab semua soal, lalu lihat hasil per bagian.
           </p>
-          <p className="mt-3 rounded-2xl bg-amber-50 p-4 text-sm leading-relaxed text-amber-900">
+          <p className="mt-3 rounded-md bg-emas-soft p-4 text-sm leading-relaxed text-stone-700">
             Target belajar mandiri: {TRYOUT_TARGET}%. Ini target belajar mandiri, bukan passing
             grade resmi — tidak ada lembaga yang menetapkan kelulusan untuk tryout ini.
           </p>
@@ -113,20 +113,20 @@ export function TryoutRunner({ questions }: { questions: Question[] }) {
           </ul>
           <button
             onClick={start}
-            className="mt-6 inline-flex items-center gap-2 rounded-full bg-coklat px-6 py-3 text-sm font-semibold text-white hover:bg-coklat-dark"
+            className="mt-6 inline-flex items-center gap-2 rounded-md bg-hijau px-6 py-3 text-sm font-semibold text-white hover:bg-hijau-dark"
           >
             <Play className="h-4 w-4" /> Mulai tryout
           </button>
         </div>
 
         {history.length > 0 ? (
-          <div className="mt-8">
-            <h2 className="text-lg font-bold">Riwayat tryout kamu</h2>
-            <ol className="mt-3 space-y-3">
+          <div className="mt-10">
+            <h2 className="font-display text-lg font-semibold">Riwayat tryout kamu</h2>
+            <ol className="mt-3 divide-y divide-stone-200 border-y border-stone-200">
               {history.map((h, i) => (
                 <li
                   key={`${h.date}-${i}`}
-                  className="flex flex-wrap items-center justify-between gap-2 rounded-3xl border border-stone-200 bg-white p-5 shadow-sm"
+                  className="flex flex-wrap items-center justify-between gap-2 py-4"
                 >
                   <div>
                     <p className="font-semibold">
@@ -141,7 +141,7 @@ export function TryoutRunner({ questions }: { questions: Question[] }) {
                   </div>
                   <Link
                     href="/materi"
-                    className="text-sm font-semibold text-coklat hover:underline"
+                    className="text-sm font-semibold text-hijau hover:underline"
                   >
                     Ulangi materi
                   </Link>
@@ -163,10 +163,10 @@ export function TryoutRunner({ questions }: { questions: Question[] }) {
     const answered = Object.keys(answers).length;
     return (
       <div className="mx-auto max-w-2xl">
-        <div className="rounded-3xl border border-stone-200 bg-white p-6 text-center shadow-sm sm:p-8">
-          <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-600" />
-          <h1 className="mt-4 text-2xl font-extrabold">Tryout selesai</h1>
-          <p className="mt-2 text-4xl font-extrabold text-coklat">{result.total}%</p>
+        <div className="rounded-lg border border-stone-200 bg-white p-6 text-center sm:p-8">
+          <CheckCircle2 className="mx-auto h-12 w-12 text-hijau" />
+          <h1 className="mt-4 font-display text-2xl font-semibold">Tryout selesai</h1>
+          <p className="mt-2 font-display text-4xl font-semibold text-hijau">{result.total}%</p>
           <p className="mt-2 text-stone-600">
             Kamu menjawab {answered} dari {questions.length} soal dalam{" "}
             {formatDuration(result.durationSeconds)}.
@@ -182,40 +182,37 @@ export function TryoutRunner({ questions }: { questions: Question[] }) {
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <button
               onClick={start}
-              className="inline-flex items-center gap-2 rounded-full bg-coklat px-5 py-2.5 text-sm font-semibold text-white hover:bg-coklat-dark"
+              className="inline-flex items-center gap-2 rounded-md bg-hijau px-5 py-2.5 text-sm font-semibold text-white hover:bg-hijau-dark"
             >
               <RotateCcw className="h-4 w-4" /> Ulangi tryout
             </button>
             <Link
               href="/materi"
-              className="inline-flex items-center gap-2 rounded-full border border-stone-300 bg-white px-5 py-2.5 text-sm font-semibold hover:bg-stone-50"
+              className="inline-flex items-center gap-2 rounded-md border border-stone-300 bg-white px-5 py-2.5 text-sm font-semibold hover:bg-stone-50"
             >
               Baca materi
             </Link>
           </div>
         </div>
 
-        <div className="mt-8">
-          <h2 className="text-lg font-bold">Hasil per bagian</h2>
-          <div className="mt-3 space-y-3">
+        <div className="mt-10">
+          <h2 className="font-display text-lg font-semibold">Hasil per bagian</h2>
+          <div className="mt-3 divide-y divide-stone-200 border-y border-stone-200">
             {SECTION_ORDER.map((key) => {
               const s = result.scores[key];
               if (!s || s.total === 0) return null;
               const pct = Math.round((s.correct / s.total) * 100);
               return (
-                <div
-                  key={key}
-                  className="rounded-3xl border border-stone-200 bg-white p-5 shadow-sm"
-                >
+                <div key={key} className="py-4">
                   <div className="flex items-center justify-between text-sm">
                     <span className="font-semibold">{SECTION_INFO[key].name}</span>
-                    <span className="font-semibold text-coklat">
+                    <span className="font-semibold text-hijau">
                       {s.correct}/{s.total} ({pct}%)
                     </span>
                   </div>
-                  <div className="mt-2 h-3 w-full overflow-hidden rounded-full bg-stone-200">
+                  <div className="mt-2 h-1.5 w-full overflow-hidden bg-stone-200">
                     <div
-                      className="h-full rounded-full bg-gradient-to-r from-[#8b5e3c] to-amber-600"
+                      className="h-full bg-hijau"
                       style={{ width: `${pct}%` }}
                     />
                   </div>
@@ -225,18 +222,18 @@ export function TryoutRunner({ questions }: { questions: Question[] }) {
           </div>
         </div>
 
-        <div className="mt-8">
-          <h2 className="text-lg font-bold">Pembahasan semua soal</h2>
-          <ol className="mt-3 space-y-3">
+        <div className="mt-10">
+          <h2 className="font-display text-lg font-semibold">Pembahasan semua soal</h2>
+          <ol className="mt-3 divide-y divide-stone-200 border-y border-stone-200">
             {questions.map((qq, i) => {
               const answer = answers[i];
               const correct = answer === qq.answer;
               return (
-                <li key={qq.id} className="rounded-3xl border border-stone-200 bg-white p-5 shadow-sm">
+                <li key={qq.id} className="py-5">
                   <p className="font-semibold">
                     {i + 1}. {qq.question}
                   </p>
-                  <p className={`mt-2 text-sm ${correct ? "text-emerald-700" : "text-red-700"}`}>
+                  <p className={`mt-2 text-sm ${correct ? "text-hijau" : "text-red-700"}`}>
                     {answer === undefined
                       ? "Tidak dijawab."
                       : correct
@@ -262,7 +259,7 @@ export function TryoutRunner({ questions }: { questions: Question[] }) {
     <div className="mx-auto max-w-3xl">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <span
-          className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-bold ${
+          className={`inline-flex items-center gap-2 rounded-md px-4 py-2 text-sm font-bold ${
             lowTime ? "bg-red-100 text-red-800" : "bg-white text-stone-700"
           } border border-stone-200`}
         >
@@ -285,11 +282,11 @@ export function TryoutRunner({ questions }: { questions: Question[] }) {
               aria-label={`Soal ${i + 1}`}
               className={`flex h-9 w-9 items-center justify-center rounded-full border text-sm font-semibold transition ${
                 isCurrent
-                  ? "border-coklat bg-coklat text-white"
+                  ? "border-hijau bg-hijau text-white"
                   : isAnswered
-                    ? "border-emerald-500 bg-emerald-50 text-emerald-800"
-                    : "border-stone-300 bg-white text-stone-700 hover:border-coklat"
-              } ${isFlagged && !isCurrent ? "ring-2 ring-amber-400" : ""}`}
+                    ? "border-hijau bg-hijau-soft text-hijau"
+                    : "border-stone-300 bg-white text-stone-700 hover:border-hijau"
+              } ${isFlagged && !isCurrent ? "ring-2 ring-emas" : ""}`}
             >
               {i + 1}
             </button>
@@ -298,21 +295,21 @@ export function TryoutRunner({ questions }: { questions: Question[] }) {
       </div>
 
       {q ? (
-        <div className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
+        <div className="rounded-lg border border-stone-200 bg-white p-6 sm:p-8">
           <div className="flex items-center justify-between gap-3">
-            <p className="text-sm font-semibold text-coklat">
+            <p className="text-sm font-semibold text-hijau">
               Soal {index + 1} dari {questions.length} · {SECTION_INFO[q.section].name}
             </p>
             <button
               onClick={() => setFlagged((f) => ({ ...f, [index]: !(f[index] ?? false) }))}
-              className={`inline-flex items-center gap-1 rounded-full border px-3 py-1.5 text-xs font-semibold ${
-                flagged[index] ? "border-amber-500 bg-amber-50 text-amber-800" : "border-stone-300 text-stone-600"
+              className={`inline-flex items-center gap-1 rounded-md border px-3 py-1.5 text-xs font-semibold ${
+                flagged[index] ? "border-emas bg-emas-soft text-emas" : "border-stone-300 text-stone-600"
               }`}
             >
               <Flag className="h-3.5 w-3.5" /> {flagged[index] ? "Ragu — ditandai" : "Tandai ragu"}
             </button>
           </div>
-          <h1 className="mt-4 text-xl font-bold leading-relaxed">{q.question}</h1>
+          <h1 className="mt-4 font-display text-xl font-semibold leading-relaxed">{q.question}</h1>
           <div className="mt-6 space-y-3">
             {q.options.map((option, i) => {
               const selected = answers[index] === i;
@@ -320,10 +317,10 @@ export function TryoutRunner({ questions }: { questions: Question[] }) {
                 <button
                   key={i}
                   onClick={() => setAnswers((a) => ({ ...a, [index]: i }))}
-                  className={`flex w-full items-start gap-3 rounded-2xl border p-4 text-left font-medium transition ${
+                  className={`flex w-full items-start gap-3 rounded-md border p-4 text-left font-medium transition ${
                     selected
-                      ? "border-coklat bg-coklat-soft"
-                      : "border-stone-200 bg-white hover:border-coklat hover:bg-coklat-soft"
+                      ? "border-hijau bg-hijau-soft"
+                      : "border-stone-200 bg-white hover:border-hijau hover:bg-hijau-soft"
                   }`}
                 >
                   <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-stone-100 text-sm font-bold">
@@ -339,21 +336,21 @@ export function TryoutRunner({ questions }: { questions: Question[] }) {
             <button
               onClick={() => setIndex((v) => Math.max(0, v - 1))}
               disabled={index === 0}
-              className="inline-flex items-center gap-2 rounded-full border border-stone-300 px-5 py-2.5 text-sm font-semibold disabled:opacity-40"
+              className="inline-flex items-center gap-2 rounded-md border border-stone-300 px-5 py-2.5 text-sm font-semibold disabled:opacity-40"
             >
               <ArrowLeft className="h-4 w-4" /> Sebelumnya
             </button>
             {index < questions.length - 1 ? (
               <button
                 onClick={() => setIndex((v) => Math.min(questions.length - 1, v + 1))}
-                className="inline-flex items-center gap-2 rounded-full bg-coklat px-5 py-2.5 text-sm font-semibold text-white hover:bg-coklat-dark"
+                className="inline-flex items-center gap-2 rounded-md bg-hijau px-5 py-2.5 text-sm font-semibold text-white hover:bg-hijau-dark"
               >
                 Berikutnya <ArrowRight className="h-4 w-4" />
               </button>
             ) : (
               <button
                 onClick={submit}
-                className="inline-flex items-center gap-2 rounded-full bg-emas px-5 py-2.5 text-sm font-semibold text-white hover:bg-amber-700"
+                className="inline-flex items-center gap-2 rounded-md bg-hijau px-5 py-2.5 text-sm font-semibold text-white hover:bg-hijau-dark"
               >
                 <CheckCircle2 className="h-4 w-4" /> Serahkan tryout ({answeredCount}/{questions.length} terjawab)
               </button>

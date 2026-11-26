@@ -16,21 +16,29 @@ export default function KisahPage() {
         title="Kisah 25 Nabi & Rasul"
         description="Kisah para nabi bukan dongeng — tiap kisah membawa pelajaran tentang sabar, taat, dan kembali kepada Allah. Diringkas dari Al-Quran; bagian yang tidak diceritakan rinci tidak ditambah detail rekaan."
       />
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {KISAH_NABI.map((kisah) => (
+      <div className="divide-y divide-stone-200 border-y border-stone-200">
+        {KISAH_NABI.map((kisah, i) => (
           <Link
             key={kisah.slug}
             href={`/kisah/${kisah.slug}`}
-            className="group rounded-3xl border border-stone-200 bg-white p-5 shadow-sm transition hover:border-coklat hover:shadow-md"
+            className="group flex gap-4 py-5 sm:gap-6"
           >
-            <div className="flex items-baseline justify-between gap-2">
-              <h2 className="font-bold group-hover:text-coklat">{kisah.name}</h2>
-              <span dir="rtl" className="font-arabic shrink-0 text-2xl text-coklat">
-                {kisah.arabic}
+            <span className="w-10 shrink-0 font-display text-2xl font-semibold text-emas">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="flex flex-wrap items-baseline justify-between gap-2">
+                <span className="font-display text-lg font-semibold group-hover:text-hijau">
+                  {kisah.name}
+                </span>
+                <span dir="rtl" className="font-arabic text-2xl text-hijau">
+                  {kisah.arabic}
+                </span>
               </span>
-            </div>
-            <p className="mt-2 text-sm leading-relaxed text-stone-600">{kisah.summary}</p>
-            <p className="mt-3 text-sm font-semibold text-emas">Baca kisahnya →</p>
+              <span className="mt-1 block text-sm leading-relaxed text-stone-600">
+                {kisah.summary}
+              </span>
+            </span>
           </Link>
         ))}
       </div>

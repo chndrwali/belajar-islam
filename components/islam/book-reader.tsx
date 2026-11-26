@@ -67,7 +67,7 @@ export function BookReader({ pages }: BookReaderProps) {
   const renderPage = (page: BookReaderPage, key: string | number) => (
     <article key={key}>
       {page.heading ? (
-        <h3 className="text-lg font-bold text-coklat">{page.heading}</h3>
+        <h3 className="font-display text-lg font-semibold text-hijau">{page.heading}</h3>
       ) : null}
       <div className={page.heading ? "mt-3 space-y-4" : "space-y-4"}>
         {page.paragraphs.map((paragraph, i) => (
@@ -80,14 +80,14 @@ export function BookReader({ pages }: BookReaderProps) {
   );
 
   const completionNote = (
-    <p className="mt-6 flex items-center justify-center gap-2 rounded-2xl bg-emerald-50 px-4 py-3 text-center text-sm font-semibold text-emerald-700">
+    <p className="mt-6 flex items-center justify-center gap-2 border-y border-stone-200 py-3 text-center text-sm font-semibold text-hijau">
       <CheckCircle2 className="h-5 w-5 shrink-0" />
       Kamu sudah sampai di akhir bacaan.
     </p>
   );
 
   return (
-    <div className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
+    <div className="rounded-lg border border-stone-200 bg-white p-6 sm:p-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm font-bold text-stone-700" aria-live="polite">
           {showAll
@@ -97,7 +97,7 @@ export function BookReader({ pages }: BookReaderProps) {
         <button
           type="button"
           onClick={() => setShowAll((v) => !v)}
-          className="inline-flex items-center gap-1.5 rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-stone-700 hover:border-coklat hover:text-coklat"
+          className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-stone-700 hover:border-hijau hover:text-hijau"
         >
           {showAll ? (
             <>
@@ -113,7 +113,7 @@ export function BookReader({ pages }: BookReaderProps) {
 
       {/* Progress bar */}
       <div
-        className="mt-4 h-2 overflow-hidden rounded-full bg-stone-200"
+        className="mt-4 h-1.5 overflow-hidden bg-stone-200"
         role="progressbar"
         aria-valuenow={showAll ? total : index + 1}
         aria-valuemin={1}
@@ -121,7 +121,7 @@ export function BookReader({ pages }: BookReaderProps) {
         aria-label="Kemajuan membaca"
       >
         <div
-          className="h-full rounded-full bg-emas transition-all duration-300"
+          className="h-full bg-hijau transition-all duration-300"
           style={{ width: `${((showAll ? total : index + 1) / total) * 100}%` }}
         />
       </div>
@@ -142,7 +142,7 @@ export function BookReader({ pages }: BookReaderProps) {
               onClick={goPrev}
               disabled={index === 0}
               aria-label="Halaman sebelumnya"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-stone-300 bg-white px-6 py-3.5 text-base font-semibold text-stone-700 hover:border-coklat hover:text-coklat disabled:cursor-not-allowed disabled:opacity-40 sm:flex-1"
+              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-md border border-stone-300 bg-white px-6 py-3 text-base font-semibold text-stone-700 hover:border-hijau hover:text-hijau disabled:cursor-not-allowed disabled:opacity-40 sm:flex-1"
             >
               <ChevronLeft className="h-5 w-5" /> Sebelumnya
             </button>
@@ -151,7 +151,7 @@ export function BookReader({ pages }: BookReaderProps) {
               onClick={goNext}
               disabled={isLast}
               aria-label="Halaman berikutnya"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-coklat px-6 py-3.5 text-base font-semibold text-white hover:bg-coklat-dark disabled:cursor-not-allowed disabled:opacity-40 sm:flex-1"
+              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-md bg-hijau px-6 py-3 text-base font-semibold text-white hover:bg-hijau-dark disabled:cursor-not-allowed disabled:opacity-40 sm:flex-1"
             >
               Berikutnya <ChevronRight className="h-5 w-5" />
             </button>

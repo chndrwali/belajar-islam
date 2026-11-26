@@ -35,7 +35,7 @@ export const metadata: Metadata = {
 
 function BacaanCard({ bacaan }: { bacaan: Bacaan }) {
   return (
-    <div className="mt-3 rounded-2xl border border-stone-200 bg-cream p-4">
+    <div className="mt-3 rounded-md border border-stone-200 bg-paper p-4">
       <p
         dir="rtl"
         className="font-arabic whitespace-pre-line text-right text-2xl leading-loose text-stone-900"
@@ -50,19 +50,19 @@ function BacaanCard({ bacaan }: { bacaan: Bacaan }) {
 
 function SunnahSection({ prayer, icon }: { prayer: SunnahPrayer; icon: React.ReactNode }) {
   return (
-    <section id={prayer.id} className="mt-10 scroll-mt-24">
-      <div className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
+    <section id={prayer.id} className="mt-12 scroll-mt-24 border-t border-stone-200 pt-8">
+      <div>
         <div className="flex items-center gap-2">
           {icon}
-          <h3 className="text-xl font-extrabold sm:text-2xl">{prayer.title}</h3>
+          <h3 className="font-display text-xl font-semibold sm:text-2xl">{prayer.title}</h3>
         </div>
         <p className="mt-3 leading-relaxed text-stone-700">{prayer.intro}</p>
 
         <div className="mt-4 flex flex-wrap gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-coklat-soft px-3 py-1.5 text-xs font-semibold text-coklat">
+          <span className="inline-flex items-center gap-1.5 rounded-md bg-hijau-soft px-3 py-1.5 text-xs font-semibold text-hijau">
             <Clock className="h-3.5 w-3.5" /> {prayer.time}
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-emas-soft px-3 py-1.5 text-xs font-semibold text-emas">
+          <span className="inline-flex items-center gap-1.5 rounded-md bg-emas-soft px-3 py-1.5 text-xs font-semibold text-emas">
             {prayer.rakaat}
           </span>
         </div>
@@ -78,7 +78,7 @@ function SunnahSection({ prayer, icon }: { prayer: SunnahPrayer; icon: React.Rea
         <ul className="mt-3 space-y-2.5">
           {prayer.points.map((point) => (
             <li key={point} className="flex gap-3 text-sm leading-relaxed text-stone-700 sm:text-base">
-              <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-coklat-soft text-coklat">
+              <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-hijau-soft text-hijau">
                 <Check className="h-3.5 w-3.5" />
               </span>
               {point}
@@ -126,7 +126,7 @@ export default function SholatPage() {
       />
 
       {/* Catatan madzhab + tautan materi terkait */}
-      <div className="rounded-3xl border border-amber-200 bg-emas-soft p-6 shadow-sm">
+      <div className="rounded-lg border border-stone-200 bg-emas-soft p-6">
         <p className="flex items-start gap-2 text-sm leading-relaxed text-stone-700 sm:text-base">
           <Info className="mt-0.5 h-5 w-5 shrink-0 text-emas" />
           {MADZHAB_NOTE}
@@ -134,19 +134,19 @@ export default function SholatPage() {
         <div className="mt-4 flex flex-wrap gap-2">
           <Link
             href="/materi/shalat"
-            className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-semibold text-coklat shadow-sm hover:underline"
+            className="inline-flex items-center gap-1.5 rounded-md bg-white px-4 py-2 text-sm font-semibold text-hijau hover:underline"
           >
             <BookOpen className="h-4 w-4" /> Materi: Shalat
           </Link>
           <Link
             href="/materi/thaharah-wudhu"
-            className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-semibold text-coklat shadow-sm hover:underline"
+            className="inline-flex items-center gap-1.5 rounded-md bg-white px-4 py-2 text-sm font-semibold text-hijau hover:underline"
           >
             <BookOpen className="h-4 w-4" /> Materi: Thaharah & Wudhu
           </Link>
           <Link
             href="/materi/niat-shalat"
-            className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-semibold text-coklat shadow-sm hover:underline"
+            className="inline-flex items-center gap-1.5 rounded-md bg-white px-4 py-2 text-sm font-semibold text-hijau hover:underline"
           >
             <BookOpen className="h-4 w-4" /> Materi: Niat Shalat
           </Link>
@@ -165,7 +165,7 @@ export default function SholatPage() {
           <a
             key={item.href}
             href={item.href}
-            className="rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-stone-700 hover:border-coklat hover:text-coklat"
+            className="rounded-md border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-stone-700 hover:border-hijau hover:text-hijau"
           >
             {item.label}
           </a>
@@ -174,16 +174,16 @@ export default function SholatPage() {
 
       {/* Rakaat 5 waktu */}
       <section className="mt-10">
-        <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
+        <h2 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">
           Rakaat Sholat Lima Waktu
         </h2>
-        <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-5">
-          {RAKAAT_WAJIB.map((item) => (
+        <div className="mt-5 grid grid-cols-2 gap-px border border-stone-200 bg-stone-200 sm:grid-cols-5">
+          {RAKAAT_WAJIB.map((item, i) => (
             <div
               key={item.name}
-              className="rounded-3xl border border-stone-200 bg-white p-5 text-center shadow-sm"
+              className={`bg-paper p-5 text-center ${i === RAKAAT_WAJIB.length - 1 ? "max-sm:col-span-2" : ""}`}
             >
-              <p className="text-3xl font-extrabold text-coklat">{item.rakaat}</p>
+              <p className="font-display text-3xl font-semibold text-hijau">{item.rakaat}</p>
               <p className="mt-1 font-bold">{item.name}</p>
               <p className="mt-1 text-xs leading-relaxed text-stone-500">{item.time}</p>
             </div>
@@ -200,24 +200,21 @@ export default function SholatPage() {
           title="Tata Cara Sholat Wajib"
           description="Dua belas langkah berurutan, dari niat sampai salam. Tiap langkah memuat posisi tubuh dan bacaannya — Arab, latin, dan arti singkat."
         />
-        <ol className="space-y-4">
+        <ol className="divide-y divide-stone-200 border-y border-stone-200">
           {SHOLAT_STEPS.map((step, i) => (
-            <li
-              key={step.name}
-              className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8"
-            >
+            <li key={step.name} className="py-6 first:pt-0 last:pb-0 sm:py-8">
               <div className="flex items-start gap-4">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-coklat text-lg font-extrabold text-white">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-hijau font-display text-lg font-semibold text-white">
                   {i + 1}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <h3 className="text-lg font-extrabold sm:text-xl">{step.name}</h3>
+                  <h3 className="font-display text-lg font-semibold sm:text-xl">{step.name}</h3>
                   <p className="mt-2 leading-relaxed text-stone-700">{step.movement}</p>
                   {step.readings.map((bacaan) => (
                     <BacaanCard key={bacaan.latin} bacaan={bacaan} />
                   ))}
                   {step.note ? (
-                    <p className="mt-3 rounded-2xl bg-emas-soft px-4 py-3 text-sm leading-relaxed text-stone-700">
+                    <p className="mt-3 rounded-md bg-emas-soft px-4 py-3 text-sm leading-relaxed text-stone-700">
                       {step.note}
                     </p>
                   ) : null}
@@ -229,12 +226,12 @@ export default function SholatPage() {
       </section>
 
       {/* Syarat sah + pembatal */}
-      <section className="mt-10 grid gap-4 lg:grid-cols-2">
-        <div className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
-          <h3 className="text-xl font-extrabold">Syarat Sah Sholat</h3>
+      <section className="mt-12 grid gap-10 lg:grid-cols-2">
+        <div>
+          <h3 className="font-display text-xl font-semibold">Syarat Sah Sholat</h3>
           <p className="mt-2 text-sm leading-relaxed text-stone-600">
             Lima hal ini harus dipenuhi sebelum sholat dimulai. Cara bersuci dibahas rinci di{" "}
-            <Link href="/materi/thaharah-wudhu" className="font-semibold text-coklat hover:underline">
+            <Link href="/materi/thaharah-wudhu" className="font-semibold text-hijau hover:underline">
               materi Thaharah &amp; Wudhu
             </Link>
             .
@@ -242,7 +239,7 @@ export default function SholatPage() {
           <ul className="mt-4 space-y-2.5">
             {SYARAT_SAH.map((item) => (
               <li key={item} className="flex gap-3 text-sm leading-relaxed text-stone-700 sm:text-base">
-                <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-coklat-soft text-coklat">
+                <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-hijau-soft text-hijau">
                   <Check className="h-3.5 w-3.5" />
                 </span>
                 {item}
@@ -250,8 +247,8 @@ export default function SholatPage() {
             ))}
           </ul>
         </div>
-        <div className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
-          <h3 className="text-xl font-extrabold">Yang Membatalkan Sholat</h3>
+        <div>
+          <h3 className="font-display text-xl font-semibold">Yang Membatalkan Sholat</h3>
           <p className="mt-2 text-sm leading-relaxed text-stone-600">
             Bila salah satu hal ini terjadi, sholat batal dan harus diulang dari awal setelah
             sebabnya diatasi.
@@ -290,18 +287,18 @@ export default function SholatPage() {
           title="Sholat Jenazah"
           description="Sholat untuk jenazah seorang muslim: 4 kali takbir, tanpa ruku dan tanpa sujud."
         />
-        <div className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
-          <ol className="space-y-4">
+        <div>
+          <ol className="divide-y divide-stone-200 border-y border-stone-200">
             {JENAZAH_TAKBIR.map((takbir) => (
-              <li key={takbir.no} className="flex items-start gap-4">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-coklat text-lg font-extrabold text-white">
+              <li key={takbir.no} className="flex items-start gap-4 py-6 first:pt-0 last:pb-0">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-hijau font-display text-lg font-semibold text-white">
                   {takbir.no}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <h3 className="text-lg font-extrabold">{takbir.title}</h3>
+                  <h3 className="font-display text-lg font-semibold">{takbir.title}</h3>
                   <BacaanCard bacaan={takbir.reading} />
                   {takbir.note ? (
-                    <p className="mt-3 rounded-2xl bg-emas-soft px-4 py-3 text-sm leading-relaxed text-stone-700">
+                    <p className="mt-3 rounded-md bg-emas-soft px-4 py-3 text-sm leading-relaxed text-stone-700">
                       {takbir.note}
                     </p>
                   ) : null}
@@ -312,7 +309,7 @@ export default function SholatPage() {
           <ul className="mt-6 space-y-2.5 border-t border-stone-200 pt-5">
             {JENAZAH_NOTES.map((note) => (
               <li key={note} className="flex gap-3 text-sm leading-relaxed text-stone-700 sm:text-base">
-                <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-coklat-soft text-coklat">
+                <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-hijau-soft text-hijau">
                   <Users className="h-3.5 w-3.5" />
                 </span>
                 {note}
@@ -323,8 +320,8 @@ export default function SholatPage() {
       </section>
 
       {/* Penutup */}
-      <section className="mt-10 rounded-3xl border border-amber-200 bg-emas-soft p-6 shadow-sm sm:p-8">
-        <h2 className="text-xl font-extrabold">Setelah Sholat</h2>
+      <section className="mt-12 rounded-lg border border-stone-200 bg-emas-soft p-6 sm:p-8">
+        <h2 className="font-display text-xl font-semibold">Setelah Sholat</h2>
         <p className="mt-2 leading-relaxed text-stone-700">
           Setelah salam, disunnahkan berdzikir dan berdoa. Kumpulan dzikir setelah sholat ada di
           halaman Doa &amp; Dzikir.
@@ -332,13 +329,13 @@ export default function SholatPage() {
         <div className="mt-4 flex flex-wrap gap-3">
           <Link
             href="/doa"
-            className="inline-flex items-center gap-2 rounded-full bg-coklat px-5 py-2.5 text-sm font-semibold text-white hover:bg-coklat-dark"
+            className="inline-flex items-center gap-2 rounded-md bg-hijau px-5 py-2.5 text-sm font-semibold text-white hover:bg-hijau-dark"
           >
             Dzikir setelah sholat <ArrowRight className="h-4 w-4" />
           </Link>
           <Link
             href="/materi/shalat"
-            className="inline-flex items-center gap-2 rounded-full border border-stone-300 bg-white px-5 py-2.5 text-sm font-semibold hover:border-coklat"
+            className="inline-flex items-center gap-2 rounded-md border border-stone-300 bg-white px-5 py-2.5 text-sm font-semibold hover:border-hijau"
           >
             Kembali ke materi Shalat <ArrowRight className="h-4 w-4" />
           </Link>

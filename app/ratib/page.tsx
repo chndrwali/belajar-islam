@@ -21,21 +21,21 @@ function RatibCard({ section }: { section: RatibSection }) {
   return (
     <section
       id={`bagian-${section.no}`}
-      className="scroll-mt-24 rounded-3xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8"
+      className="scroll-mt-24 border-t border-stone-200 py-8 first:border-t-0 first:pt-0"
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex items-start gap-3">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-coklat-soft text-sm font-extrabold text-coklat">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-hijau-soft font-display text-sm font-semibold text-hijau">
             {section.no}
           </span>
-          <h3 className="text-lg font-extrabold leading-snug sm:text-xl">{section.title}</h3>
+          <h3 className="font-display text-lg font-semibold leading-snug sm:text-xl">{section.title}</h3>
         </div>
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-emas-soft px-3 py-1.5 text-xs font-semibold text-emas">
+        <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emas">
           <Repeat className="h-3.5 w-3.5" /> Dibaca {section.count}
         </span>
       </div>
 
-      <div className="mt-4 rounded-2xl border border-stone-200 bg-cream p-4">
+      <div className="mt-4 rounded-md border border-stone-200 bg-paper p-4">
         <p
           dir="rtl"
           className="font-arabic whitespace-pre-line text-right text-2xl leading-loose text-stone-900"
@@ -52,7 +52,7 @@ function RatibCard({ section }: { section: RatibSection }) {
 
       {section.note ? (
         <p className="mt-3 flex items-start gap-2 text-sm leading-relaxed text-stone-600">
-          <Info className="mt-0.5 h-4 w-4 shrink-0 text-coklat" />
+          <Info className="mt-0.5 h-4 w-4 shrink-0 text-hijau" />
           {section.note}
         </p>
       ) : null}
@@ -72,10 +72,10 @@ export default function RatibPage() {
       />
 
       {/* Pengantar */}
-      <div className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
+      <div className="border-y border-stone-200 py-6">
         <div className="flex items-center gap-2">
-          <BookOpen className="h-5 w-5 text-coklat" />
-          <h2 className="text-xl font-extrabold">Tentang ratib ini</h2>
+          <BookOpen className="h-5 w-5 text-hijau" />
+          <h2 className="font-display text-xl font-semibold">Tentang ratib ini</h2>
         </div>
         <dl className="mt-4 space-y-3 text-sm leading-relaxed text-stone-700 sm:text-base">
           <div>
@@ -102,38 +102,41 @@ export default function RatibPage() {
       </div>
 
       {/* Daftar isi */}
-      <div className="mt-8 rounded-3xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
+      <div className="mt-10">
         <div className="flex items-center gap-2">
-          <ScrollText className="h-5 w-5 text-coklat" />
-          <h2 className="text-xl font-extrabold">Daftar isi — 34 bagian</h2>
+          <ScrollText className="h-5 w-5 text-hijau" />
+          <h2 className="font-display text-xl font-semibold">Daftar isi — 34 bagian</h2>
         </div>
         <ol className="mt-4 grid gap-x-6 gap-y-2 sm:grid-cols-2">
           {RATIB_SECTIONS.map((section) => (
-            <li key={section.no} className="text-sm leading-relaxed">
+            <li key={section.no} className="flex gap-3 border-b border-stone-200 py-2 text-sm leading-relaxed">
+              <span className="w-6 shrink-0 font-display font-semibold text-emas">
+                {section.no}
+              </span>
               <a
                 href={`#bagian-${section.no}`}
-                className="font-medium text-stone-700 hover:text-coklat hover:underline"
+                className="font-medium text-stone-700 hover:text-hijau hover:underline"
               >
-                {section.no}. {section.title}
+                {section.title}
               </a>
-              <span className="ml-2 text-xs font-semibold text-emas">{section.count}</span>
+              <span className="ml-auto shrink-0 text-xs font-semibold text-emas">{section.count}</span>
             </li>
           ))}
         </ol>
       </div>
 
       {/* 34 bagian */}
-      <div className="mt-8 space-y-6">
+      <div className="mt-10 border-b border-stone-200">
         {RATIB_SECTIONS.map((section) => (
           <RatibCard key={section.no} section={section} />
         ))}
       </div>
 
       {/* Keutamaan */}
-      <section className="mt-10 rounded-3xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
+      <section className="mt-10">
         <div className="flex items-center gap-2">
           <Heart className="h-5 w-5 text-emas" />
-          <h2 className="text-xl font-extrabold">Keutamaan (menurut sumber)</h2>
+          <h2 className="font-display text-xl font-semibold">Keutamaan (menurut sumber)</h2>
         </div>
         <ul className="mt-4 space-y-2.5">
           {RATIB_VIRTUES.map((virtue) => (
@@ -152,8 +155,8 @@ export default function RatibPage() {
       </section>
 
       {/* Sumber & catatan */}
-      <section className="mt-10 rounded-3xl border border-amber-200 bg-emas-soft p-6 shadow-sm sm:p-8">
-        <h2 className="text-xl font-extrabold">Sumber & catatan</h2>
+      <section className="mt-12 rounded-lg border border-stone-200 bg-emas-soft p-6 sm:p-8">
+        <h2 className="font-display text-xl font-semibold">Sumber & catatan</h2>
         <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-stone-700">
           <li>
             Teks Arab mengikuti{" "}
@@ -161,7 +164,7 @@ export default function RatibPage() {
               href="https://www.penjaganu.com/2020/03/bacaan-ratib-al-haddad-sejarah-khasiat.html"
               target="_blank"
               rel="noreferrer"
-              className="font-semibold text-coklat hover:underline"
+              className="font-semibold text-hijau hover:underline"
             >
               penjaganu.com (Penjaga Tradisi)
             </a>{" "}
@@ -170,7 +173,7 @@ export default function RatibPage() {
               href="https://quran.nuwajak.or.id/wirid-doa?tab=wirid&koleksi=ratib-al-haddad-tebuireng"
               target="_blank"
               rel="noreferrer"
-              className="font-semibold text-coklat hover:underline"
+              className="font-semibold text-hijau hover:underline"
             >
               quran.nuwajak.or.id (PCNU Wajak)
             </a>
@@ -193,7 +196,7 @@ export default function RatibPage() {
           </li>
         </ul>
         <p className="mt-5">
-          <Link href="/doa" className="font-semibold text-coklat hover:underline">
+          <Link href="/doa" className="font-semibold text-hijau hover:underline">
             ← Kembali ke galeri Doa & Dzikir
           </Link>
         </p>

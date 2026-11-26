@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, BookOpen, MoonStar, ScrollText, Sparkles } from "lucide-react";
 import { MATERIALS, SECTION_INFO } from "@/lib/islam/materials";
 import { DOA_ENTRIES } from "@/lib/islam/doa";
 import { KISAH_NABI } from "@/lib/islam/kisah";
 import { FAQ_ITEMS } from "@/lib/islam/faq";
 import type { SectionKey } from "@/lib/islam/types";
-import { GradientButton, SectionHeading, StatCard } from "@/components/islam/shared";
+import { Ornament, PrimaryButton, SectionHeading, StatsLine } from "@/components/islam/shared";
 import { HomeProgress } from "@/components/islam/home-progress";
 
 export const metadata: Metadata = {
@@ -38,12 +37,12 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
 
-      {/* Hero */}
+      {/* Hero yang sunyi: basmalah, satu kalimat, satu aksi utama */}
       <section className="py-14 text-center sm:py-20">
-        <p className="font-arabic text-3xl text-coklat" dir="rtl">
+        <p className="font-arabic text-3xl text-hijau sm:text-4xl" dir="rtl">
           بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
         </p>
-        <h1 className="mx-auto mt-5 max-w-2xl text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">
+        <h1 className="mx-auto mt-6 max-w-2xl font-display text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
           Belajar Islam dari nol, pelan-pelan, sampai paham.
         </h1>
         <p className="mx-auto mt-4 max-w-xl leading-relaxed text-stone-600">
@@ -51,102 +50,128 @@ export default function HomePage() {
           para nabi, dan jurnal refleksi. Gratis, tanpa login — progresmu tersimpan di browser
           kamu sendiri.
         </p>
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <GradientButton href="/materi">
-            Mulai Belajar <ArrowRight className="h-4 w-4" />
-          </GradientButton>
-          <GradientButton href="/tryout" variant="emas">
-            <Sparkles className="h-4 w-4" /> Coba Tryout
-          </GradientButton>
+        <div className="mt-8">
+          <PrimaryButton href="/materi">Mulai Belajar</PrimaryButton>
+          <p className="mt-3 text-sm text-stone-600">
+            atau{" "}
+            <Link href="/tryout" className="font-semibold text-hijau hover:underline">
+              coba tryout 30 soal
+            </Link>
+          </p>
+        </div>
+        <div className="mx-auto mt-10 max-w-md">
+          <StatsLine
+            items={[
+              { value: "15", label: "materi ringkas" },
+              { value: "50", label: "soal kuis" },
+              { value: "30", label: "soal tryout" },
+              { value: "99", label: "Asmaul Husna" },
+            ]}
+          />
         </div>
       </section>
 
-      {/* Statistik */}
-      <section className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <StatCard value="15" label="Materi ringkas" />
-        <StatCard value="50" label="Soal kuis" />
-        <StatCard value="30" label="Soal tryout" />
-        <StatCard value="99" label="Asmaul Husna" />
-      </section>
+      <Ornament className="mx-auto max-w-md" />
 
       {/* Progres */}
       <section className="mt-10">
         <HomeProgress />
       </section>
 
-      {/* 5 bagian belajar */}
+      {/* Lima bagian belajar — daftar isi bernomor */}
       <section className="mt-14">
         <SectionHeading
           title="Lima bagian belajar"
           description="Mulai dari akidah sebagai fondasi, lalu ibadah, Al-Quran, sirah, dan akhlak sehari-hari."
         />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {SECTION_ORDER.map((key) => {
+        <div className="divide-y divide-stone-200 border-y border-stone-200">
+          {SECTION_ORDER.map((key, i) => {
             const count = MATERIALS.filter((m) => m.section === key).length;
             return (
               <Link
                 key={key}
                 href="/materi"
-                className="group rounded-3xl border border-stone-200 bg-white p-6 shadow-sm transition hover:border-coklat hover:shadow-md"
+                className="group flex gap-4 py-5 sm:gap-6"
               >
-                <BookOpen className="h-6 w-6 text-coklat" />
-                <h3 className="mt-3 text-lg font-bold group-hover:text-coklat">
-                  {SECTION_INFO[key].name}
-                </h3>
-                <p className="mt-1 text-sm leading-relaxed text-stone-600">
-                  {SECTION_INFO[key].description}
-                </p>
-                <p className="mt-3 text-sm font-semibold text-emas">{count} materi →</p>
+                <span className="w-10 shrink-0 font-display text-2xl font-semibold text-emas">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block font-display text-lg font-semibold group-hover:text-hijau">
+                    {SECTION_INFO[key].name}
+                  </span>
+                  <span className="mt-1 block text-sm leading-relaxed text-stone-600">
+                    {SECTION_INFO[key].description}
+                  </span>
+                </span>
+                <span className="shrink-0 text-sm font-medium text-stone-500">
+                  {count} materi
+                </span>
               </Link>
             );
           })}
-          <Link
-            href="/asmaul-husna"
-            className="group rounded-3xl border border-amber-200 bg-emas-soft p-6 shadow-sm transition hover:border-emas hover:shadow-md"
-          >
-            <MoonStar className="h-6 w-6 text-emas" />
-            <h3 className="mt-3 text-lg font-bold group-hover:text-emas">Asmaul Husna</h3>
-            <p className="mt-1 text-sm leading-relaxed text-stone-600">
-              99 nama Allah yang indah, beserta arti singkatnya. Bisa dicari per nama.
-            </p>
-            <p className="mt-3 text-sm font-semibold text-emas">99 nama →</p>
+          <Link href="/asmaul-husna" className="group flex gap-4 py-5 sm:gap-6">
+            <span className="w-10 shrink-0 font-display text-2xl font-semibold text-emas">
+              06
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block font-display text-lg font-semibold group-hover:text-hijau">
+                Asmaul Husna
+              </span>
+              <span className="mt-1 block text-sm leading-relaxed text-stone-600">
+                99 nama Allah yang indah, beserta arti singkatnya. Bisa dicari per nama.
+              </span>
+            </span>
+            <span className="shrink-0 text-sm font-medium text-stone-500">99 nama</span>
           </Link>
-          <Link
-            href="/ratib"
-            className="group rounded-3xl border border-amber-200 bg-emas-soft p-6 shadow-sm transition hover:border-emas hover:shadow-md"
-          >
-            <ScrollText className="h-6 w-6 text-emas" />
-            <h3 className="mt-3 text-lg font-bold group-hover:text-emas">Ratib al-Haddad</h3>
-            <p className="mt-1 text-sm leading-relaxed text-stone-600">
-              Wirid harian dari Imam al-Haddad — 34 bagian lengkap dengan teks Arab, latin,
-              arti, dan jumlah bacaan.
-            </p>
-            <p className="mt-3 text-sm font-semibold text-emas">34 bagian →</p>
+          <Link href="/ratib" className="group flex gap-4 py-5 sm:gap-6">
+            <span className="w-10 shrink-0 font-display text-2xl font-semibold text-emas">
+              07
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block font-display text-lg font-semibold group-hover:text-hijau">
+                Ratib al-Haddad
+              </span>
+              <span className="mt-1 block text-sm leading-relaxed text-stone-600">
+                Wirid harian dari Imam al-Haddad — 34 bagian lengkap dengan teks Arab, latin,
+                arti, dan jumlah bacaan.
+              </span>
+            </span>
+            <span className="shrink-0 text-sm font-medium text-stone-500">34 bagian</span>
           </Link>
         </div>
       </section>
 
-      {/* Daftar materi */}
+      {/* Daftar materi — indeks bernomor */}
       <section className="mt-14">
         <SectionHeading
           title="Daftar materi"
           description="15 materi ringkas — masing-masing bisa dibaca dalam 15 sampai 30 menit."
         />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {MATERIALS.map((m) => (
+        <div className="divide-y divide-stone-200 border-y border-stone-200">
+          {MATERIALS.map((m, i) => (
             <Link
               key={m.slug}
               href={`/materi/${m.slug}`}
-              className="group rounded-3xl border border-stone-200 bg-white p-5 shadow-sm transition hover:border-coklat hover:shadow-md"
+              className="group flex gap-4 py-5 sm:gap-6"
             >
-              <p className="text-xs font-bold uppercase tracking-wide text-emas">
-                {SECTION_INFO[m.section].name}
-              </p>
-              <h3 className="mt-2 font-bold leading-snug group-hover:text-coklat">{m.title}</h3>
-              <p className="mt-1 text-sm leading-relaxed text-stone-600">{m.short}</p>
-              <p className="mt-3 text-xs font-medium text-stone-500">
+              <span className="w-10 shrink-0 font-display text-2xl font-semibold text-emas">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-xs font-bold uppercase tracking-widest text-emas">
+                  {SECTION_INFO[m.section].name}
+                </span>
+                <span className="mt-1 block font-display text-lg font-semibold leading-snug group-hover:text-hijau">
+                  {m.title}
+                </span>
+                <span className="mt-1 block text-sm leading-relaxed text-stone-600">
+                  {m.short}
+                </span>
+              </span>
+              <span className="shrink-0 text-sm font-medium text-stone-500">
                 {m.estimatedMinutes} menit
-              </p>
+              </span>
             </Link>
           ))}
         </div>
@@ -158,26 +183,26 @@ export default function HomePage() {
           title="Doa sehari-hari"
           description="Doa yang dipakai setiap hari, lengkap dengan teks Arab, latin, dan artinya."
         />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="divide-y divide-stone-200 border-y border-stone-200">
           {doaHighlight.map((doa) => (
-            <Link
-              key={doa.id}
-              href="/doa"
-              className="group rounded-3xl border border-stone-200 bg-white p-5 shadow-sm transition hover:border-coklat hover:shadow-md"
-            >
-              <h3 className="font-bold group-hover:text-coklat">{doa.title}</h3>
-              <p dir="rtl" className="font-arabic mt-3 text-right text-xl leading-loose">
+            <Link key={doa.id} href="/doa" className="group block py-5">
+              <span className="block font-display text-lg font-semibold group-hover:text-hijau">
+                {doa.title}
+              </span>
+              <span dir="rtl" className="font-arabic mt-3 block text-right text-xl leading-loose">
                 {doa.arabic}
-              </p>
-              <p className="mt-2 text-sm leading-relaxed text-stone-600">{doa.meaning}</p>
+              </span>
+              <span className="mt-2 block text-sm leading-relaxed text-stone-600">
+                {doa.meaning}
+              </span>
             </Link>
           ))}
         </div>
-        <div className="mt-5">
-          <Link href="/doa" className="font-semibold text-coklat hover:underline">
-            Lihat semua doa →
+        <p className="mt-5">
+          <Link href="/doa" className="font-semibold text-hijau hover:underline">
+            Lihat semua doa
           </Link>
-        </div>
+        </p>
       </section>
 
       {/* Sorotan Kisah Nabi */}
@@ -186,41 +211,51 @@ export default function HomePage() {
           title="Kisah para nabi"
           description="25 kisah nabi dan rasul — cobaannya, doanya, dan pelajaran untuk hati."
         />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {kisahHighlight.map((kisah) => (
+        <div className="divide-y divide-stone-200 border-y border-stone-200">
+          {kisahHighlight.map((kisah, i) => (
             <Link
               key={kisah.slug}
               href={`/kisah/${kisah.slug}`}
-              className="group rounded-3xl border border-stone-200 bg-white p-5 shadow-sm transition hover:border-coklat hover:shadow-md"
+              className="group flex gap-4 py-5 sm:gap-6"
             >
-              <div className="flex items-baseline justify-between gap-2">
-                <h3 className="font-bold group-hover:text-coklat">{kisah.name}</h3>
-                <span dir="rtl" className="font-arabic text-xl text-coklat">
-                  {kisah.arabic}
+              <span className="w-10 shrink-0 font-display text-2xl font-semibold text-emas">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="flex flex-wrap items-baseline justify-between gap-2">
+                  <span className="font-display text-lg font-semibold group-hover:text-hijau">
+                    {kisah.name}
+                  </span>
+                  <span dir="rtl" className="font-arabic text-xl text-hijau">
+                    {kisah.arabic}
+                  </span>
                 </span>
-              </div>
-              <p className="mt-2 text-sm leading-relaxed text-stone-600">{kisah.summary}</p>
+                <span className="mt-1 block text-sm leading-relaxed text-stone-600">
+                  {kisah.summary}
+                </span>
+              </span>
             </Link>
           ))}
         </div>
-        <div className="mt-5">
-          <Link href="/kisah" className="font-semibold text-coklat hover:underline">
-            Lihat semua kisah →
+        <p className="mt-5">
+          <Link href="/kisah" className="font-semibold text-hijau hover:underline">
+            Lihat semua kisah
           </Link>
-        </div>
+        </p>
       </section>
 
       {/* FAQ */}
       <section className="mt-14">
         <SectionHeading title="Pertanyaan yang sering ditanyakan" />
-        <div className="space-y-3">
+        <div className="divide-y divide-stone-200 border-y border-stone-200">
           {FAQ_ITEMS.map((item) => (
-            <details
-              key={item.question}
-              className="rounded-3xl border border-stone-200 bg-white p-5 shadow-sm"
-            >
-              <summary className="cursor-pointer font-bold">{item.question}</summary>
-              <p className="mt-2 text-sm leading-relaxed text-stone-600">{item.answer}</p>
+            <details key={item.question} className="group py-5">
+              <summary className="cursor-pointer font-display text-lg font-semibold marker:text-emas">
+                {item.question}
+              </summary>
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-stone-600">
+                {item.answer}
+              </p>
             </details>
           ))}
         </div>

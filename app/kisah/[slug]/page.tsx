@@ -50,14 +50,14 @@ export default async function KisahDetailPage({
     <div className="mx-auto max-w-3xl px-4 py-10">
       <Link
         href="/kisah"
-        className="inline-flex items-center gap-1.5 text-sm font-semibold text-coklat hover:underline"
+        className="inline-flex items-center gap-1.5 text-sm font-semibold text-hijau hover:underline"
       >
         <ArrowLeft className="h-4 w-4" /> Semua kisah
       </Link>
 
       <div className="mt-6 flex items-baseline justify-between gap-4">
-        <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{kisah.name}</h1>
-        <span dir="rtl" className="font-arabic shrink-0 text-4xl text-coklat">
+        <h1 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">{kisah.name}</h1>
+        <span dir="rtl" className="font-arabic shrink-0 text-4xl text-hijau">
           {kisah.arabic}
         </span>
       </div>
@@ -67,32 +67,32 @@ export default async function KisahDetailPage({
         <BookReader key={kisah.slug} pages={storyPages} />
       </div>
 
-      <div className="mt-8 rounded-3xl border border-stone-200 bg-white p-6 shadow-sm">
-        <h2 className="flex items-center gap-2 text-lg font-bold">
-          <HeartHandshake className="h-5 w-5 text-coklat" /> Cobaan
+      <div className="mt-10 border-t border-stone-200 pt-6">
+        <h2 className="flex items-center gap-2 font-display text-lg font-semibold">
+          <HeartHandshake className="h-5 w-5 text-hijau" /> Cobaan
         </h2>
         <p className="mt-2 leading-relaxed text-stone-700">{kisah.trial}</p>
       </div>
 
       {kisah.prayer ? (
-        <div className="mt-6 rounded-3xl border border-amber-200 bg-emas-soft p-6 shadow-sm">
-          <h2 className="flex items-center gap-2 text-lg font-bold">
+        <div className="mt-8 rounded-lg border border-stone-200 bg-emas-soft p-6">
+          <h2 className="flex items-center gap-2 font-display text-lg font-semibold">
             <Quote className="h-5 w-5 text-emas" /> Doa beliau
           </h2>
           <p className="mt-2 leading-relaxed text-stone-700">{kisah.prayer}</p>
         </div>
       ) : null}
 
-      <div className="mt-6 rounded-3xl border border-stone-200 bg-white p-6 shadow-sm">
-        <h2 className="flex items-center gap-2 text-lg font-bold">
+      <div className="mt-8 border-t border-stone-200 pt-6">
+        <h2 className="flex items-center gap-2 font-display text-lg font-semibold">
           <Lightbulb className="h-5 w-5 text-emas" /> Pelajaran
         </h2>
         <p className="mt-2 leading-relaxed text-stone-700">{kisah.lesson}</p>
       </div>
 
       {hasSources ? (
-        <div className="mt-6 rounded-3xl border border-stone-200 bg-white p-6 shadow-sm">
-          <h2 className="text-lg font-bold">Sumber</h2>
+        <div className="mt-8 border-t border-stone-200 pt-6">
+          <h2 className="font-display text-lg font-semibold">Sumber</h2>
           <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-stone-700 sm:text-base">
             {(sources as string[]).map((source, i) => (
               <li key={i}>{source}</li>
@@ -105,7 +105,7 @@ export default async function KisahDetailPage({
         {prev ? (
           <Link
             href={`/kisah/${prev.slug}`}
-            className="inline-flex items-center gap-2 rounded-full border border-stone-300 bg-white px-5 py-2.5 text-sm font-semibold hover:border-coklat"
+            className="inline-flex items-center gap-2 rounded-md border border-stone-300 bg-white px-5 py-2.5 text-sm font-semibold hover:border-hijau"
           >
             <ArrowLeft className="h-4 w-4" /> {prev.name}
           </Link>
@@ -115,14 +115,14 @@ export default async function KisahDetailPage({
         {next ? (
           <Link
             href={`/kisah/${next.slug}`}
-            className="inline-flex items-center gap-2 rounded-full bg-coklat px-5 py-2.5 text-sm font-semibold text-white hover:bg-coklat-dark"
+            className="inline-flex items-center gap-2 rounded-md bg-hijau px-5 py-2.5 text-sm font-semibold text-white hover:bg-hijau-dark"
           >
             {next.name} <ArrowRight className="h-4 w-4" />
           </Link>
         ) : (
           <Link
             href="/kisah"
-            className="inline-flex items-center gap-2 rounded-full bg-coklat px-5 py-2.5 text-sm font-semibold text-white hover:bg-coklat-dark"
+            className="inline-flex items-center gap-2 rounded-md bg-hijau px-5 py-2.5 text-sm font-semibold text-white hover:bg-hijau-dark"
           >
             Semua kisah <ArrowRight className="h-4 w-4" />
           </Link>

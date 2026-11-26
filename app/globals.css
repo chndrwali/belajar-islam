@@ -1,21 +1,48 @@
 @import "tailwindcss";
 
+/*
+ * Token desain Belajar Islam — SEMUA token ada di file ini (Tailwind v4).
+ * Arah: DESIGN.md — buku yang tenang: kertas krem, tinta hijau-hitam,
+ * primer hijau zamrud, aksen emas redup. Tidak ada gradient, shadow,
+ * glassmorphism, atau glow di situs ini.
+ */
 @theme {
-  --color-cream: #fdfbf7;
-  --color-coklat: #8b5e3c;
-  --color-coklat-dark: #6f4a2e;
-  --color-coklat-soft: #f3e9de;
-  --color-emas: #b45309;
-  --color-emas-soft: #fdf0dd;
+  /* Kertas dan tinta */
+  --color-paper: #faf6ef;
+  --color-ink: #14261b;
+
+  /* Primer: hijau zamrud (identitas situs) */
+  --color-hijau: #14532d;
+  --color-hijau-dark: #0e3d21;
+  --color-hijau-soft: #e4ebe3;
+
+  /* Aksen: emas redup — dipakai hemat (nomor bab, momen Arab, status aktif) */
+  --color-emas: #92400e;
+  --color-emas-soft: #f6ebd9;
+
+  /* Tipografi */
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
   --font-arabic: var(--font-amiri), "Traditional Arabic", serif;
 }
 
-body {
-  background-color: #fdfbf7;
-  color: #1c1917;
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
 
-/* Teks Arab: font Amiri, ukuran besar, arah RTL (dipakai bersama dir="rtl"). */
-.font-arabic {
-  font-family: var(--font-amiri), "Traditional Arabic", serif;
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  ::selection {
+    background-color: var(--color-hijau);
+    color: var(--color-paper);
+  }
+
+  /* Fokus keyboard yang terlihat (R-32). */
+  :focus-visible {
+    outline: 2px solid var(--color-hijau);
+    outline-offset: 2px;
+  }
 }

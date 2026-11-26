@@ -31,11 +31,11 @@ export default function PrivasiPage() {
         <p>
           <strong className="text-stone-900">Kamu bisa menghapusnya kapan saja.</strong>{" "}
           Pakai tombol “Hapus semua progres” di halaman{" "}
-          <Link href="/tentang" className="font-semibold text-coklat hover:underline">
+          <Link href="/tentang" className="font-semibold text-hijau hover:underline">
             Tentang
           </Link>{" "}
           atau{" "}
-          <Link href="/checklist" className="font-semibold text-coklat hover:underline">
+          <Link href="/checklist" className="font-semibold text-hijau hover:underline">
             Checklist
           </Link>
           . Menghapus data browser atau memakai browser lain juga akan menghilangkan progres,

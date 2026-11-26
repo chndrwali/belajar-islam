@@ -44,20 +44,20 @@ export default function TentangPage() {
       <div className="mt-10 flex flex-wrap gap-3">
         <Link
           href="/materi"
-          className="inline-flex items-center rounded-full bg-coklat px-6 py-3 text-sm font-semibold text-white hover:bg-coklat-dark"
+          className="inline-flex items-center rounded-md bg-hijau px-6 py-3 text-sm font-semibold text-white hover:bg-hijau-dark"
         >
           Mulai belajar
         </Link>
         <Link
           href="/privasi"
-          className="inline-flex items-center rounded-full border border-stone-300 bg-white px-6 py-3 text-sm font-semibold hover:bg-stone-50"
+          className="inline-flex items-center rounded-md border border-stone-300 bg-white px-6 py-3 text-sm font-semibold hover:bg-stone-50"
         >
           Kebijakan privasi
         </Link>
       </div>
 
-      <div className="mt-10 rounded-3xl border border-stone-200 bg-white p-6 shadow-sm">
-        <h2 className="font-bold">Hapus semua progres</h2>
+      <div className="mt-10 rounded-lg border border-stone-200 bg-white p-6">
+        <h2 className="font-display font-semibold">Hapus semua progres</h2>
         <p className="mt-1 text-sm leading-relaxed text-stone-600">
           Menghapus seluruh progres belajar di browser ini: materi yang ditandai, skor kuis,
           riwayat tryout, jurnal, dan checklist. Tindakan ini tidak bisa dibatalkan.

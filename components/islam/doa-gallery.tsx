@@ -18,10 +18,10 @@ export function DoaGallery() {
           <button
             key={cat}
             onClick={() => setCategory(cat)}
-            className={`rounded-full border px-4 py-2 text-sm font-semibold transition ${
+            className={`min-h-11 rounded-md border px-4 py-2 text-sm font-semibold transition ${
               category === cat
-                ? "border-coklat bg-coklat text-white"
-                : "border-stone-300 bg-white text-stone-700 hover:border-coklat"
+                ? "border-hijau bg-hijau text-white"
+                : "border-stone-300 bg-white text-stone-700 hover:border-hijau"
             }`}
           >
             {cat}
@@ -29,15 +29,12 @@ export function DoaGallery() {
         ))}
       </div>
 
-      <div className="mt-6 grid gap-4 lg:grid-cols-2">
+      <div className="mt-6 divide-y divide-stone-200 border-y border-stone-200">
         {filtered.map((doa) => (
-          <article
-            key={doa.id}
-            className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm"
-          >
-            <div className="flex items-center justify-between gap-2">
-              <h2 className="text-lg font-bold">{doa.title}</h2>
-              <span className="shrink-0 rounded-full bg-coklat-soft px-3 py-1 text-xs font-semibold text-coklat">
+          <article key={doa.id} className="py-6">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 className="font-display text-lg font-semibold">{doa.title}</h2>
+              <span className="text-xs font-bold uppercase tracking-widest text-emas">
                 {doa.category}
               </span>
             </div>
@@ -60,20 +57,20 @@ export function DoaGallery() {
         <p className="mt-6 text-stone-600">Tidak ada doa pada kategori ini.</p>
       ) : null}
 
-      {/* Kartu khusus: Dzikir Setelah Shalat */}
-      <section className="mt-10 rounded-3xl border border-amber-200 bg-emas-soft p-6 shadow-sm sm:p-8">
+      {/* Dzikir Setelah Shalat */}
+      <section className="mt-12 border-t border-stone-200 pt-8">
         <div className="flex items-center gap-2">
           <MoonStar className="h-6 w-6 text-emas" />
-          <h2 className="text-xl font-extrabold">{DZIKIR_SETELAH_SHALAT.title}</h2>
+          <h2 className="font-display text-xl font-semibold">{DZIKIR_SETELAH_SHALAT.title}</h2>
         </div>
-        <div className="mt-5 space-y-5">
+        <div className="mt-5 divide-y divide-stone-200 border-y border-stone-200">
           {DZIKIR_SETELAH_SHALAT.items.map((item) => (
-            <div key={item.latin} className="border-t border-amber-200 pt-4 first:border-t-0 first:pt-0">
+            <div key={item.latin} className="py-5">
               <div className="flex items-baseline justify-between gap-3">
                 <p dir="rtl" className="font-arabic text-2xl leading-relaxed">
                   {item.arabic}
                 </p>
-                <span className="shrink-0 rounded-full bg-white px-3 py-1 text-xs font-bold text-emas">
+                <span className="shrink-0 text-xs font-bold text-emas">
                   {item.count}
                 </span>
               </div>
@@ -82,7 +79,7 @@ export function DoaGallery() {
             </div>
           ))}
         </div>
-        <p className="mt-6 rounded-2xl bg-white/70 p-4 text-sm leading-relaxed text-stone-700">
+        <p className="mt-6 rounded-md bg-emas-soft p-4 text-sm leading-relaxed text-stone-700">
           {DZIKIR_SETELAH_SHALAT.note}
         </p>
       </section>

@@ -53,15 +53,15 @@ export default async function MateriDetailPage({
     <div className="mx-auto max-w-3xl px-4 py-10">
       <Link
         href="/materi"
-        className="inline-flex items-center gap-1.5 text-sm font-semibold text-coklat hover:underline"
+        className="inline-flex items-center gap-1.5 text-sm font-semibold text-hijau hover:underline"
       >
         <ArrowLeft className="h-4 w-4" /> Semua materi
       </Link>
 
-      <p className="mt-6 text-xs font-bold uppercase tracking-wide text-emas">
-        {SECTION_INFO[material.section].name}
+      <p className="mt-6 text-xs font-bold uppercase tracking-widest text-emas">
+        Bab {String(idx + 1).padStart(2, "0")} · {SECTION_INFO[material.section].name}
       </p>
-      <h1 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
+      <h1 className="mt-2 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
         {material.title}
       </h1>
       <p className="mt-3 leading-relaxed text-stone-600">{material.short}</p>
@@ -75,12 +75,12 @@ export default async function MateriDetailPage({
             <BookReader key={material.slug} pages={readerPages} />
           </div>
 
-          <div className="mt-6 rounded-3xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
-            <h2 className="text-lg font-bold">Ringkasan</h2>
+          <div className="mt-10 border-t border-stone-200 pt-6">
+            <h2 className="font-display text-lg font-semibold">Ringkasan</h2>
             <ul className="mt-4 space-y-3">
               {material.keyPoints.map((point, i) => (
                 <li key={i} className="flex gap-3 text-sm leading-relaxed text-stone-700 sm:text-base">
-                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-coklat-soft text-xs font-bold text-coklat">
+                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-hijau-soft text-xs font-bold text-hijau">
                     {i + 1}
                   </span>
                   {point}
@@ -90,12 +90,12 @@ export default async function MateriDetailPage({
           </div>
         </>
       ) : (
-        <div className="mt-8 rounded-3xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
-          <h2 className="text-lg font-bold">Poin-poin materi</h2>
+        <div className="mt-10 border-t border-stone-200 pt-6">
+          <h2 className="font-display text-lg font-semibold">Poin-poin materi</h2>
           <ul className="mt-4 space-y-3">
             {material.keyPoints.map((point, i) => (
               <li key={i} className="flex gap-3 text-sm leading-relaxed text-stone-700 sm:text-base">
-                <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-coklat-soft text-xs font-bold text-coklat">
+                <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-hijau-soft text-xs font-bold text-hijau">
                   {i + 1}
                 </span>
                 {point}
@@ -105,13 +105,13 @@ export default async function MateriDetailPage({
         </div>
       )}
 
-      <div className="mt-6 rounded-3xl border border-amber-200 bg-emas-soft p-6 shadow-sm sm:p-8">
-        <h2 className="flex items-center gap-2 text-lg font-bold">
+      <div className="mt-10 rounded-lg border border-stone-200 bg-emas-soft p-6 sm:p-8">
+        <h2 className="flex items-center gap-2 font-display text-lg font-semibold">
           <Lightbulb className="h-5 w-5 text-emas" /> Contoh soal
         </h2>
         <p className="mt-3 leading-relaxed text-stone-700">{material.example}</p>
         <details className="mt-4">
-          <summary className="cursor-pointer font-semibold text-coklat">
+          <summary className="cursor-pointer font-semibold text-hijau">
             Lihat jawaban
           </summary>
           <p className="mt-2 text-sm leading-relaxed text-stone-700">
@@ -121,8 +121,8 @@ export default async function MateriDetailPage({
       </div>
 
       {hasSources ? (
-        <div className="mt-6 rounded-3xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
-          <h2 className="text-lg font-bold">Sumber</h2>
+        <div className="mt-10 border-t border-stone-200 pt-6">
+          <h2 className="font-display text-lg font-semibold">Sumber</h2>
           <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-stone-700 sm:text-base">
             {(sources as string[]).map((source, i) => (
               <li key={i}>{source}</li>
@@ -136,8 +136,8 @@ export default async function MateriDetailPage({
       </div>
 
       {slug === "shalat" ? (
-        <div className="mt-6 rounded-3xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
-          <h2 className="text-lg font-bold">Lanjutkan ke praktiknya</h2>
+        <div className="mt-10 border-t border-stone-200 pt-6">
+          <h2 className="font-display text-lg font-semibold">Lanjutkan ke praktiknya</h2>
           <p className="mt-2 leading-relaxed text-stone-700">
             Materi ini menjelaskan gambaran besarnya. Tata cara langkah demi langkah — gerakan,
             bacaan Arab, latin, dan artinya — ada di halaman Sholat, beserta sholat Taubat, Duha,
@@ -145,7 +145,7 @@ export default async function MateriDetailPage({
           </p>
           <Link
             href="/sholat"
-            className="mt-4 inline-flex items-center gap-2 rounded-full bg-coklat px-5 py-2.5 text-sm font-semibold text-white hover:bg-coklat-dark"
+            className="mt-4 inline-flex items-center gap-2 rounded-md bg-hijau px-5 py-2.5 text-sm font-semibold text-white hover:bg-hijau-dark"
           >
             Buka halaman Sholat <ArrowRight className="h-4 w-4" />
           </Link>
@@ -156,7 +156,7 @@ export default async function MateriDetailPage({
         {prev ? (
           <Link
             href={`/materi/${prev.slug}`}
-            className="inline-flex items-center gap-2 rounded-full border border-stone-300 bg-white px-5 py-2.5 text-sm font-semibold hover:border-coklat"
+            className="inline-flex items-center gap-2 rounded-md border border-stone-300 bg-white px-5 py-2.5 text-sm font-semibold hover:border-hijau"
           >
             <ArrowLeft className="h-4 w-4" /> {prev.title}
           </Link>
@@ -166,14 +166,14 @@ export default async function MateriDetailPage({
         {next ? (
           <Link
             href={`/materi/${next.slug}`}
-            className="inline-flex items-center gap-2 rounded-full bg-coklat px-5 py-2.5 text-sm font-semibold text-white hover:bg-coklat-dark"
+            className="inline-flex items-center gap-2 rounded-md bg-hijau px-5 py-2.5 text-sm font-semibold text-white hover:bg-hijau-dark"
           >
             {next.title} <ArrowRight className="h-4 w-4" />
           </Link>
         ) : (
           <Link
             href="/kuis"
-            className="inline-flex items-center gap-2 rounded-full bg-coklat px-5 py-2.5 text-sm font-semibold text-white hover:bg-coklat-dark"
+            className="inline-flex items-center gap-2 rounded-md bg-hijau px-5 py-2.5 text-sm font-semibold text-white hover:bg-hijau-dark"
           >
             Lanjut ke kuis <ArrowRight className="h-4 w-4" />
           </Link>

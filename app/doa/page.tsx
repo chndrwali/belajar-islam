@@ -13,7 +13,7 @@ export default function DoaPage() {
     <div className="mx-auto max-w-5xl px-4 py-10">
       <SectionHeading
         title="Doa & Dzikir"
-        description="Doa yang dipakai sehari-hari — dibaca sebelum makan, sebelum tidur, saat keluar rumah, saat belajar, dan lainnya. Tiap kartu memuat teks Arab, latin, arti, kapan dipakai, dan sumbernya."
+        description="Doa yang dipakai sehari-hari — dibaca sebelum makan, sebelum tidur, saat keluar rumah, saat belajar, dan lainnya. Tiap doa memuat teks Arab, latin, arti, kapan dipakai, dan sumbernya."
       />
       <DoaGallery />
     </div>
